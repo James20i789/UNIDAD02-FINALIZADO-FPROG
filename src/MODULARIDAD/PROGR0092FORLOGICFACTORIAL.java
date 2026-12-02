@@ -1,43 +1,26 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package MODULARIDAD;
 
-import java.util.Scanner;
+import java.math.BigInteger;
+import unit2.Entrada;
+import unit2.Matematica;
 
-/**
- *
- * @author @copyright JK ARS 2025
- */
 public class PROGR0092FORLOGICFACTORIAL {
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int N, a = 1;
-
-        System.out.println("DATOS DE ENTRADA: ");
-        System.out.print("Ingrese N: ");
-
-        N = Integer.parseInt(sc.nextLine());
-
-        prob(a, N);
-
+        Entrada.ejecutar(entrada -> {
+            int numero = entrada.entero("Número para el factorial:", 0, Matematica.MAXIMO_FACTORIAL);
+            prob(1, numero);
+        });
     }
 
-    public static void prob(int a, int N) {
-        System.out.print("DATOS DE SALIDA: ");
-
-        while (N >= 1) {
-            a = a * N;
-            if (N > 1) {
-                System.out.print(N + "X");
-            } else {
-                System.out.print(N + "=");
-            }
-            N--;
+    public static void prob(int acumulado, int numero) {
+        if (numero < 0 || numero > Matematica.MAXIMO_FACTORIAL) {
+            throw new IllegalArgumentException("Número fuera del rango del factorial.");
         }
-        System.out.println(a);
+        BigInteger resultado = BigInteger.valueOf(acumulado);
+        for (int factor = numero; factor >= 1; factor--) {
+            resultado = resultado.multiply(BigInteger.valueOf(factor));
+        }
+        System.out.println(numero + "! = " + resultado);
     }
-
 }

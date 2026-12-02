@@ -1,73 +1,53 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package MODULARIDAD;
 
-import java.util.Scanner;
+import unit2.Entrada;
 
 public class PROGCALCULATORMULTIPLEMODUL {
 
-    public static void inicio() {
-        Scanner sc = new Scanner(System.in);
-        double a, b;
-        int operación;
-
-        System.out.println("Ingrese a:");
-        a = Double.parseDouble(sc.nextLine());
-        System.out.println("Ingrese b: ");
-        b = Double.parseDouble(sc.nextLine());
-
-        System.out.println("***MENU OF OPTION:"
-                + "\n1.Suma"
-                + "\n2.Resta"
-                + "\n3.Multiplicación"
-                + "\n4.División");
-        System.out.println("Ingresa la operación: ");
-        operación = Integer.parseInt(sc.nextLine());
-        menu(a, b, operación);
+    public static void main(String[] args) {
+        Entrada.ejecutar(entrada -> {
+            double primero = entrada.decimal("Primer número:", -Double.MAX_VALUE, Double.MAX_VALUE);
+            double segundo = entrada.decimal("Segundo número:", -Double.MAX_VALUE, Double.MAX_VALUE);
+            int opcion = entrada.entero("1. Suma | 2. Resta | 3. Multiplicación | 4. División", 1, 4);
+            menu(primero, segundo, opcion);
+        });
     }
 
-    public static void menu(double a, double b, int op) {
-        switch (op) {
-            case 1:
-                suma(a, b);
-                break;
-            case 2:
-                resta(a, b);
-                break;
-            case 3:
-                multi(a, b);
-                break;
-            case 4:
-                div(a, b);
-                break;
-            default:
-                throw new AssertionError();
+    public static void menu(double a, double b, int opcion) {
+        switch (opcion) {
+            case 1 -> suma(a, b);
+            case 2 -> resta(a, b);
+            case 3 -> multi(a, b);
+            case 4 -> div(a, b);
+            default -> System.out.println("Opción inválida.");
         }
     }
 
     public static void suma(double a, double b) {
-        double result = a + b;
-        System.out.println("suma: " + result);
+        mostrar("Suma", a + b);
     }
 
     public static void resta(double a, double b) {
-        double result = a - b;
-        System.out.println("resta: " + result);
+        mostrar("Resta", a - b);
     }
 
     public static void multi(double a, double b) {
-        double result = a * b;
-        System.out.println("multi: " + result);
+        mostrar("Multiplicación", a * b);
     }
 
     public static void div(double a, double b) {
-        double result = a / b;
-        System.out.println("div: " + result);
+        if (b == 0) {
+            System.out.println("No se puede dividir entre cero.");
+            return;
+        }
+        mostrar("División", a / b);
     }
 
-    public static void main(String[] args) {
-        inicio();
+    private static void mostrar(String operacion, double resultado) {
+        if (Double.isFinite(resultado)) {
+            System.out.println(operacion + ": " + resultado);
+        } else {
+            System.out.println("El resultado está fuera del rango numérico.");
+        }
     }
 }

@@ -1,53 +1,38 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package MODULARIDAD;
 
-import static MODULARIDAD.PROGR00941LOG.decimalBinario;
+import unit2.Entrada;
 
-import java.util.Scanner;
-
-/**
- *
- * @author Usuario
- */
 public class PROGR00942LOG {
 
-    public static void inicio(){
-        Scanner sc = new Scanner(System.in);
-        int num;
-        System.out.println("Ingresa un número: ");
-        num = Integer.parseInt(sc.nextLine());
-        decimalBinario(num);
-        sc.close();
-    }
-    //WHILEPROCESS
-    public static void decimalBinarioWhile(int num){
-        System.out.println("Número: " + num);
-        int residuo = 0, potencia = 0, result = 0;
-        while (num>0) {            
-           residuo = num / 2;
-           num = num / 2;
-           result += residuo * Math.pow(10, potencia);
-           potencia ++;
-        }
-        System.out.println("Resultado: " + result);
-    }
-    //FORPROCESS
-    public static void decimalBinarioFOR(int num){
-       System.out.println("Número: " + num);
-        int residuo = 0, potencia = 0, result = 0;
-        for (;result>0; potencia++) {
-           residuo = num / 2;
-           num = num / 2;
-           result += residuo * Math.pow(10, potencia);
-           potencia ++;
-        }
-        System.out.println("Resultado: " + result);
-    }
     public static void main(String[] args) {
-         inicio();
+        Entrada.ejecutar(entrada -> {
+            int numero = entrada.entero("Número decimal:", 0, Integer.MAX_VALUE);
+            decimalBinarioWhile(numero);
+            decimalBinarioFOR(numero);
+        });
     }
-    
+
+    public static void decimalBinarioWhile(int numero) {
+        StringBuilder binario = iniciarBinario(numero);
+        while (numero > 0) {
+            binario.append(numero % 2);
+            numero /= 2;
+        }
+        System.out.println("Binario (while): " + binario.reverse());
+    }
+
+    public static void decimalBinarioFOR(int numero) {
+        StringBuilder binario = iniciarBinario(numero);
+        for (int restante = numero; restante > 0; restante /= 2) {
+            binario.append(restante % 2);
+        }
+        System.out.println("Binario (for): " + binario.reverse());
+    }
+
+    private static StringBuilder iniciarBinario(int numero) {
+        if (numero < 0) {
+            throw new IllegalArgumentException("Ingrese un número no negativo.");
+        }
+        return new StringBuilder(numero == 0 ? "0" : "");
+    }
 }

@@ -1,39 +1,22 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package MODULARIDAD;
 
-import java.util.Scanner;
+import unit2.Entrada;
 
-/**
- *
- * @author Usuario
- */
 public class PROGR00941LOG {
-    
-    public static void inicio(){
-        Scanner sc = new Scanner(System.in);
-        int num;
-        System.out.println("Ingresa un número: ");
-        num = Integer.parseInt(sc.nextLine());
-        decimalBinario(num);
-        sc.close();
-    }
-    public static void decimalBinario(int num){
-        System.out.println("Número: " + num);
-        int residuo = 0, potencia = 0, result = 0;
-        do {            
-           residuo = num / 2;
-           num = num / 2;
-           result += residuo * Math.pow(10, potencia);
-           potencia ++;
-        } while (num>0);
-        System.out.println("resultado:"+result);
-        
-    }
+
     public static void main(String[] args) {
-        inicio();
+        Entrada.ejecutar(entrada -> decimalBinario(entrada.entero("Número decimal:", 0, Integer.MAX_VALUE)));
     }
-    
+
+    public static void decimalBinario(int numero) {
+        if (numero < 0) {
+            throw new IllegalArgumentException("Ingrese un número no negativo.");
+        }
+        StringBuilder binario = new StringBuilder();
+        do {
+            binario.append(numero % 2);
+            numero /= 2;
+        } while (numero > 0);
+        System.out.println("Binario (do-while): " + binario.reverse());
+    }
 }

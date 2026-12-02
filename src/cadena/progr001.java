@@ -1,49 +1,30 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package cadena;
 
-import java.util.Scanner;
+import java.util.Locale;
+import unit2.Entrada;
 
-/**
- *
- * @author Usuario
- */
 public class progr001 {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
-        Scanner sc = new Scanner(System.in);
-        String cadena;
-        
-        System.out.println("Datos de entrada");
-        System.out.println("Ingrese un dato sobre manejo de cadenas");
-        System.out.print("Leer Cadena con nextLine(): ");
-        cadena = sc.nextLine();
-
-        System.out.println("Valor inicial: " + cadena);
-        System.out.println("ToUpperCase: " + cadena.toUpperCase());
-        System.out.println("ToLowerCase: " + cadena.toLowerCase());
-
-        System.out.println("Quitar espacios con trim" + cadena.trim());
-        System.out.println("subcadena con substring(int): " + cadena.substring(7));
-        System.out.println("subcadena con substring(int,int): " + cadena.substring(2, 10));
-        System.out.println("Amplitud de la candena: " + cadena.length());
-        System.out.println("Extraer letra: " + cadena.charAt(0));
-        System.out.println("Extraer letra: " + cadena.charAt(1));
-        System.out.println("Extraer letra: " + cadena.charAt(2));
-        System.out.println("Extraer letra: " + cadena.charAt(3));
-        System.out.println("Extraer letra: " + cadena.charAt(4));
-        System.out.println("Extraer letra: " + cadena.charAt(5));
-        System.out.println("Extraer letra: " + cadena.charAt(6));
-        System.out.println("Extraer letra: " + cadena.charAt(7));
-        System.out.println("Extraer letra: " + cadena.charAt(8));
-        System.out.println("Last Letter: " + cadena.charAt(cadena.length () - 1));
+        Entrada.ejecutar(entrada -> {
+            String texto = entrada.texto("Ingrese un texto:");
+            System.out.println("Valor inicial: " + texto);
+            System.out.println("Mayúsculas: " + texto.toUpperCase(Locale.ROOT));
+            System.out.println("Minúsculas: " + texto.toLowerCase(Locale.ROOT));
+            System.out.println("Sin espacios en los extremos: " + texto.strip());
+            System.out.println("Longitud: " + texto.length());
+            if (texto.length() >= 7) {
+                System.out.println("Subcadena desde 7: " + texto.substring(7));
+            }
+            if (texto.length() >= 10) {
+                System.out.println("Subcadena entre 2 y 10: " + texto.substring(2, 10));
+            }
+            for (int indice = 0; indice < Math.min(texto.length(), 9); indice++) {
+                System.out.println("Carácter " + indice + ": " + texto.charAt(indice));
+            }
+            if (!texto.isEmpty()) {
+                System.out.println("Último carácter: " + texto.charAt(texto.length() - 1));
+            }
+        });
     }
-    
-
 }

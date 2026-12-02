@@ -1,17 +1,17 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package REFORZAMIENTOREDESLAMB;
 
-/**
- *
- * @author Usuario
- */
+import unit2.Entrada;
+
 public class ProgrEstructural007 {
-    //Leer número hasta que el usuario escriba 0. FOR
+
     public static void main(String[] args) {
-        // TODO code application logic here
+        Entrada.ejecutar(entrada -> {
+            long cantidad = 0;
+            String pregunta = "Ingrese un entero (0 para terminar):";
+            for (int numero = entrada.entero(pregunta); numero != 0; numero = entrada.entero(pregunta)) {
+                cantidad++;
+            }
+            System.out.println("Cantidad de valores ingresados antes del 0: " + cantidad);
+        });
     }
-    
 }

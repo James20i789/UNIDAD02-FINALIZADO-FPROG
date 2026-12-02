@@ -1,33 +1,23 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package LAMBEVIDENCEU2;
 
-import java.util.Scanner;
+import java.math.BigInteger;
+import unit2.Entrada;
+import unit2.Matematica;
 
-/**
- *
- * @author Usuario
- */
 public class lambprogr010 {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // Hallar el factorial de un número
-        Scanner sc = new Scanner(System.in);
-        int N, F=1;
-        N = Integer.parseInt(sc.nextLine());
-        
-        do {            
-            System.out.print(N+"x");
-            F = F * N;
-            N--;
-        } while (N>=1);
-        System.out.print("\nF = "+F);
-        sc.close();
+        Entrada.ejecutar(entrada -> {
+            int numero = entrada.entero("Número para el factorial:", 0, Matematica.MAXIMO_FACTORIAL);
+            BigInteger resultado = BigInteger.ONE;
+            if (numero > 0) {
+                int factor = numero;
+                do {
+                    resultado = resultado.multiply(BigInteger.valueOf(factor));
+                    factor--;
+                } while (factor >= 1);
+            }
+            System.out.println(numero + "! = " + resultado);
+        });
     }
-   } 
-
+}

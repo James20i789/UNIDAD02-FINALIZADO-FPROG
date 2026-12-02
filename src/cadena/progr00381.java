@@ -1,44 +1,22 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package cadena;
 
-import java.util.Scanner;
+import unit2.Entrada;
 
-/**
- *
- * @author Usuario
- */
 public class progr00381 {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
-        Scanner sc = new Scanner(System.in);
-        int a, b, temp;
-        
-        System.out.println("Dstos de entrada");
-        System.out.println("Ingresa el valor de a: ");
-        a = Integer.parseInt(sc.nextLine());
-        System.out.println("Ingresa el valor de b: ");
-        b = Integer.parseInt(sc.nextLine());
-        
-        sc.close();
-        if (a>b) {
-            temp = a;
-            a = b; 
-            b = temp;
-        }
-        System.out.println("[" + a + "," + b + ",]]");
-        while (a <= b) {            
-            if (a % 2 == 1) {
-                System.out.println(a);
+        Entrada.ejecutar(entrada -> {
+            int primero = entrada.entero("Primer extremo:");
+            int segundo = entrada.entero("Segundo extremo:");
+            long actual = Math.min(primero, segundo);
+            int limite = Math.max(primero, segundo);
+            System.out.println("Impares en [" + actual + ", " + limite + "]:");
+            while (actual <= limite) {
+                if (actual % 2 != 0) {
+                    System.out.println(actual);
+                }
+                actual++;
             }
-            a++; 
-        }
+        });
     }
-    
 }

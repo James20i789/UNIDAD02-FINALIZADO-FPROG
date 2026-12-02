@@ -1,37 +1,21 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package while001;
 
-import java.util.Scanner;
+import unit2.Entrada;
 
-/**
- *
- * @author Usuario
- */
 public class whileprogr0048 {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
-        Scanner sc = new Scanner(System.in);
-        int N, a = 1, b;
-        
-        System.out.print("N = ");
-        N = Integer.parseInt(sc.nextLine());
-        sc.close();
-        
-        while (a <= N) {
-            b = 1;
-            while (b <= 13) {
-                System.out.println(a + "*" + b + " = " + a * b);
-                b++;
+        Entrada.ejecutar(entrada -> {
+            int limite = entrada.entero("Cantidad de tablas:", 1, Integer.MAX_VALUE);
+            long numero = 1;
+            while (numero <= limite) {
+                int factor = 1;
+                while (factor <= 12) {
+                    System.out.println(numero + " x " + factor + " = " + numero * factor);
+                    factor++;
+                }
+                numero++;
             }
-            a++;
-        }
+        });
+    }
 }
-    
-   } 
