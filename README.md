@@ -20,8 +20,8 @@ El JAR incluye el catálogo de ejercicios y se ejecuta con Java 21 o posterior. 
       <a href="https://github.com/James20i789"><img src="https://avatars.githubusercontent.com/u/197356014?v=4" width="92" height="92" alt="Avatar de James Rios"></a>
     </td>
     <td valign="middle">
-      <strong><code>public class JamesRios</code></strong><br>
-      Programador en desarrollo y autor del proyecto base de <strong>Lenguaje de Programación II</strong>.
+      <strong><code> JamesRios</code></strong><br>
+      Programador en desarrollo y autor del proyecto base de <strong> FUNDAMENTOS DE PROGRAMACIÓN. </strong>.
       <br><br>
       <a href="https://github.com/James20i789">@James20i789</a> · <a href="https://www.instagram.com/jamechouu.rs__/">Instagram</a> · <a href="https://web.facebook.com/james.alfredo.3979489/">Facebook</a>
     </td>
