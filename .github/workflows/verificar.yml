@@ -5,6 +5,12 @@ on:
     branches: [main]
     tags: ['v*']
   pull_request:
+  workflow_dispatch:
+    inputs:
+      etiqueta:
+        description: Etiqueta de versión existente (por ejemplo, v1.0.0)
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -14,8 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.etiqueta && format('refs/tags/{0}', inputs.etiqueta) || github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '21'
@@ -26,7 +35,7 @@ jobs:
       - name: Generar la suma de comprobación
         working-directory: dist
         run: sha256sum unit2.jar > SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: unidad-02-java
           path: |
@@ -35,24 +44,30 @@ jobs:
           if-no-files-found: error
 
   publicar:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: |
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
+      (github.event_name == 'workflow_dispatch' && startsWith(inputs.etiqueta, 'v'))
     needs: verificar
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.etiqueta && format('refs/tags/{0}', inputs.etiqueta) || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: unidad-02-java
           path: dist
       - name: Publicar el JAR verificado
-        working-directory: dist
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ github.ref_name }}
+          VERSION: ${{ inputs.etiqueta || github.ref_name }}
         run: |
-          sha256sum --check SHA256SUMS
-          gh release create "$VERSION" unit2.jar SHA256SUMS \
-            --repo "$GITHUB_REPOSITORY" --verify-tag \
+          (cd dist && sha256sum --check SHA256SUMS)
+          gh release create "$VERSION" dist/unit2.jar dist/SHA256SUMS \
+            --verify-tag \
             --title "Unidad 02 · $VERSION" --notes-from-tag
