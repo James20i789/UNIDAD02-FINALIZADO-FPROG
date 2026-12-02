@@ -4,7 +4,7 @@ Colección académica de **71 ejercicios ejecutables en Java** sobre estructuras
 
 ## Ejecutar
 
-Instala Java 21 o posterior y descarga `unit2.jar` de [GitHub Releases](https://github.com/James20i789/UNIDAD02-FINALIZADO-FPROG/releases/latest). Desde la carpeta que contiene el archivo, ejecuta:
+Instala Java 21 o posterior y descarga `unit2.jar` de [GitHub Releases](https://github.com/James20i789/UNIDAD02-FINALIZADO-FPROG/releases/latest). Abre una terminal en la carpeta del archivo para usar los siguientes comandos.
 
 ```sh
 java -jar unit2.jar --list
@@ -41,7 +41,7 @@ El catálogo también se abre al ejecutar el JAR sin argumentos. Para la tienda 
 
 ## Tienda de ejemplo
 
-La tienda usa un `ArrayList` de productos dentro de cada sesión. Registra un nombre único, una descripción opcional, el stock inicial y el precio unitario en soles. La venta toma el precio del inventario, verifica las unidades disponibles y actualiza el stock después de completar los datos del cliente. Cada venta emite una boleta de ejemplo con fecha, número correlativo, total y saldo de stock. La cotización calcula el importe para una cantidad indicada sin modificar el inventario.
+La tienda usa un `ArrayList` de productos dentro de cada sesión. Registra un nombre único, una descripción opcional, el stock inicial y el precio unitario en soles. La venta toma el precio del inventario, verifica las unidades disponibles y actualiza el stock después de completar los datos del cliente. Cada venta emite una boleta de ejemplo con fecha, número correlativo, total y saldo de stock. La cotización muestra el importe proyectado para la cantidad indicada.
 
 Las tres clases históricas de consola (`PROYECTARRAYLIST`, `progr0031PRODUCTOU2` y `progr003PRODUCTOU2`) y la variante Swing ejecutan este mismo flujo. Cada sesión comienza con inventario vacío y numeración de ventas en 1. El inventario y los datos introducidos viven en memoria durante la ejecución. Usa datos ficticios para practicar.
 
@@ -63,4 +63,4 @@ Las pruebas comprueban el catálogo y ejecutan los 71 puntos de entrada. Cubren 
 
 El paquete distribuible es `dist/unit2.jar`. Para comprobar el archivo descargado en Linux, descarga también `SHA256SUMS` de la misma publicación y ejecuta `sha256sum -c SHA256SUMS` desde esa carpeta.
 
-[GitHub Actions](https://github.com/James20i789/UNIDAD02-FINALIZADO-FPROG/actions) compila el proyecto, ejecuta la suite y conserva el JAR como artefacto por cada ejecución exitosa del flujo.
+[GitHub Actions](https://github.com/James20i789/UNIDAD02-FINALIZADO-FPROG/actions) compila el proyecto, ejecuta la suite y conserva el JAR y su checksum como artefactos. Al subir una etiqueta de versión con prefijo `v`, el flujo publica esos mismos archivos en GitHub Releases después de pasar las pruebas.
